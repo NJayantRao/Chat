@@ -3,14 +3,14 @@
   "compilerOptions": {
     "strict": true,
     "paths": {
-      "@/*": ["client/src/*"],
+      "@/*": ["./src/*"],
       "@/assets/*": ["./assets/*"]
     }
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
-    "client/.expo/types/**/*.ts",
+    ".expo/types/**/*.ts",
     "expo-env.d.ts",
     "metro.config.cjs"
   ]

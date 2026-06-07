@@ -1,9 +1,22 @@
-import { Text, View, StyleSheet } from "react-native";
+import { Text, View, StyleSheet, Pressable } from "react-native";
 
 export default function Index() {
+  const pingBackend = async () => {
+    const res = await fetch("http://192.168.137.1:5000/ping");
+
+    if (!res.ok) {
+      console.error("Failed to Ping Bakend Server...");
+    }
+    const data = await res.json();
+    console.log("Ping Successful...", data);
+  };
+
   return (
     <View style={styles.container}>
-      <Text>Hello World</Text>
+      <Text style={styles.title}>Hello World</Text>
+      <Pressable style={styles.button} onPress={() => pingBackend()}>
+        <Text style={styles.buttonText}>Ping Backend</Text>
+      </Pressable>
     </View>
   );
 }
@@ -13,5 +26,23 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
+    padding: 16,
+  },
+  title: {
+    fontSize: 20,
+    marginBottom: 24,
+  },
+  button: {
+    backgroundColor: "#007AFF",
+    paddingVertical: 14,
+    paddingHorizontal: 24,
+    borderRadius: 10,
+    elevation: 3,
+  },
+  buttonText: {
+    color: "#ffffff",
+    fontSize: 16,
+    fontWeight: "600",
+    textAlign: "center",
   },
 });
