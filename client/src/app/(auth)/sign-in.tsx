@@ -1,12 +1,297 @@
-import { View, Text } from "react-native";
-import React from "react";
+import React, { useState } from "react";
+import {
+  View,
+  Text,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  TextInput,
+  Pressable,
+  StyleSheet,
+  ActivityIndicator,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { Colors } from "../../../constants/colors";
 
-const signInScreen = () => {
+const SignInScreen = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleSignIn = async () => {
+    try {
+      setIsLoading(true);
+
+      console.log(email, password);
+
+      // API Call Here
+
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    } catch (err) {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <SafeAreaView style={styles.loaderContainer}>
+        <ActivityIndicator size="large" color="#6366F1" />
+      </SafeAreaView>
+    );
+  }
+
   return (
-    <View>
-      <Text style={{ color: "white" }}>signInScreen</Text>
-    </View>
+    <SafeAreaView style={styles.container}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.logoContainer}>
+            <View style={styles.logo}>
+              <Ionicons
+                name="chatbubbles-outline"
+                size={52}
+                color={Colors.primary}
+              />
+              
+              
+            </View>
+
+            <Text style={styles.heading}>Welcome Back</Text>
+
+            <Text style={styles.subHeading}>Sign in to continue chatting</Text>
+          </View>
+
+          {/* Error */}
+          {error && (
+            <View style={styles.errorContainer}>
+              <Text style={styles.errorText}>{error}</Text>
+            </View>
+          )}
+
+          {/* Form */}
+          <View style={styles.formContainer}>
+            <View style={styles.inputWrapper}>
+              <Ionicons name="mail-outline" size={20} color="#94A3B8" />
+
+              <TextInput
+                style={styles.input}
+                placeholder="Enter your email"
+                placeholderTextColor="#94A3B8"
+                value={email}
+                onChangeText={setEmail}
+                keyboardType="email-address"
+                autoCapitalize="none"
+              />
+            </View>
+
+            <View style={styles.inputWrapper}>
+              <Ionicons name="lock-closed-outline" size={20} color="#94A3B8" />
+
+              <TextInput
+                style={styles.input}
+                placeholder="Enter your password"
+                placeholderTextColor="#94A3B8"
+                secureTextEntry={!showPassword}
+                value={password}
+                onChangeText={setPassword}
+              />
+
+              <Pressable onPress={() => setShowPassword(!showPassword)}>
+                <Ionicons
+                  name={showPassword ? "eye-off-outline" : "eye-outline"}
+                  size={22}
+                  color="#94A3B8"
+                />
+              </Pressable>
+            </View>
+
+            <Pressable style={styles.signInButton} onPress={handleSignIn}>
+              <Text style={styles.signInButtonText}>Sign In</Text>
+            </Pressable>
+
+            {/* Footer */}
+            <View style={styles.footer}>
+              <Text style={styles.footerText}>Don't have an account?</Text>
+
+              <Pressable>
+                <Text style={styles.footerLink}>Sign Up</Text>
+              </Pressable>
+            </View>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 };
 
-export default signInScreen;
+export default SignInScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background,
+  },
+
+  content: {
+    flexGrow: 1,
+    justifyContent: "center",
+    paddingHorizontal: 24,
+  },
+
+  logoContainer: {
+    alignItems: "center",
+    marginBottom: 56,
+  },
+
+  logo: {
+    width: 80,
+    height: 80,
+
+    borderRadius: 24,
+
+    justifyContent: "center",
+    alignItems: "center",
+
+    backgroundColor: Colors.surface,
+
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+
+  heading: {
+    marginTop: 24,
+
+    color: Colors.textPrimary,
+
+    fontSize: 32,
+    fontWeight: "700",
+
+    letterSpacing: -1,
+  },
+
+  subHeading: {
+    marginTop: 8,
+
+    color: Colors.textSecondary,
+
+    fontSize: 15,
+
+    textAlign: "center",
+
+    lineHeight: 22,
+
+    maxWidth: 260,
+  },
+
+  formContainer: {
+    gap: 16,
+  },
+
+  inputWrapper: {
+    flexDirection: "row",
+    alignItems: "center",
+
+    height: 58,
+
+    backgroundColor: Colors.input,
+
+    borderRadius: 14,
+
+    borderWidth: 1,
+    borderColor: Colors.inputBorder,
+
+    paddingHorizontal: 16,
+  },
+
+  input: {
+    flex: 1,
+
+    marginLeft: 12,
+
+    color: Colors.textPrimary,
+
+    fontSize: 15,
+  },
+
+  signInButton: {
+    marginTop: 8,
+
+    height: 58,
+
+    borderRadius: 14,
+
+    backgroundColor: "#fafafa",
+
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  signInButtonText: {
+    color: "#09090b",
+
+    fontSize: 15,
+
+    fontWeight: "700",
+  },
+
+  footer: {
+    flexDirection: "row",
+
+    justifyContent: "center",
+
+    marginTop: 24,
+  },
+
+  footerText: {
+    color: Colors.textSecondary,
+
+    fontSize: 14,
+  },
+
+  footerLink: {
+    color: Colors.textPrimary,
+
+    fontWeight: "600",
+
+    marginLeft: 6,
+  },
+
+  errorContainer: {
+    backgroundColor: Colors.errorMuted,
+
+    borderWidth: 1,
+    borderColor: Colors.error,
+
+    borderRadius: 12,
+
+    padding: 14,
+  },
+
+  errorText: {
+    color: "#fecaca",
+
+    textAlign: "center",
+
+    fontSize: 14,
+  },
+
+  loaderContainer: {
+    flex: 1,
+
+    justifyContent: "center",
+    alignItems: "center",
+
+    backgroundColor: Colors.background,
+  },
+});
