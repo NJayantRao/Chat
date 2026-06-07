@@ -1,6 +1,8 @@
+import { Link, useRouter } from "expo-router";
 import { Text, View, StyleSheet, Pressable } from "react-native";
 
 export default function Index() {
+  const router = useRouter();
   const pingBackend = async () => {
     const res = await fetch("http://192.168.137.1:5000/ping");
 
@@ -27,6 +29,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     padding: 16,
+    gap: 4,
   },
   title: {
     fontSize: 20,
