@@ -13,8 +13,10 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "../../../constants/colors";
+import { useRouter } from "expo-router";
 
 const SignInScreen = () => {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -37,14 +39,6 @@ const SignInScreen = () => {
     }
   };
 
-  if (isLoading) {
-    return (
-      <SafeAreaView style={styles.loaderContainer}>
-        <ActivityIndicator size="large" color="#6366F1" />
-      </SafeAreaView>
-    );
-  }
-
   return (
     <SafeAreaView style={styles.container}>
       <KeyboardAvoidingView
@@ -63,13 +57,11 @@ const SignInScreen = () => {
                 size={52}
                 color={Colors.primary}
               />
-              
-              
             </View>
 
             <Text style={styles.heading}>Welcome Back</Text>
 
-            <Text style={styles.subHeading}>Sign in to continue chatting</Text>
+            <Text style={styles.subHeading}>Sign in to continue Chatting</Text>
           </View>
 
           {/* Error */}
@@ -116,15 +108,30 @@ const SignInScreen = () => {
               </Pressable>
             </View>
 
-            <Pressable style={styles.signInButton} onPress={handleSignIn}>
-              <Text style={styles.signInButtonText}>Sign In</Text>
+            <Pressable
+              style={[
+                styles.signInButton,
+                isLoading && styles.signInButtonLoading,
+              ]}
+              onPress={handleSignIn}
+            >
+              {isLoading ? (
+                <View style={styles.loaderContainer}>
+                  <ActivityIndicator
+                    size="small"
+                    color={Colors.primaryForeground}
+                  />
+                </View>
+              ) : (
+                <Text style={styles.signInButtonText}>Sign In</Text>
+              )}
             </Pressable>
 
             {/* Footer */}
             <View style={styles.footer}>
               <Text style={styles.footerText}>Don't have an account?</Text>
 
-              <Pressable>
+              <Pressable onPress={() => router.push("/sign-up")}>
                 <Text style={styles.footerLink}>Sign Up</Text>
               </Pressable>
             </View>
@@ -287,11 +294,18 @@ const styles = StyleSheet.create({
   },
 
   loaderContainer: {
-    flex: 1,
-
-    justifyContent: "center",
+    flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
+  },
+  loadingText: {
+    marginLeft: 10,
+    color: Colors.primaryForeground,
+    fontSize: 15,
+    fontWeight: "600",
+  },
 
-    backgroundColor: Colors.background,
+  signInButtonLoading: {
+    opacity: 0.85,
   },
 });
