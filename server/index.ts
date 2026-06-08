@@ -7,9 +7,25 @@ import auth from "./lib/auth.js";
 dotenv.config();
 
 const app = express();
+const allowedOrigins = [
+  "http://localhost:8081",
+  "http://192.168.137.1:8081",
+  "http://localhost:19006",
+  "http://192.168.137.1:19006",
+  "http://localhost:19007",
+  "http://192.168.137.1:19007",
+];
+
 app.use(
   cors({
-    origin: "*",
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, origin);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
   }),
 );
 const PORT = process.env.PORT || 5000;

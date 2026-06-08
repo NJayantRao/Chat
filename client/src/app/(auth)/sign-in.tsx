@@ -14,6 +14,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "../../../constants/colors";
 import { useRouter } from "expo-router";
+import { useAuthContext } from "@/context/auth-context";
 
 const SignInScreen = () => {
   const router = useRouter();
@@ -23,16 +24,18 @@ const SignInScreen = () => {
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
+  const { signIn } = useAuthContext();
+
   const handleSignIn = async () => {
     try {
       setIsLoading(true);
+      const errorMessage = await signIn(email, password);
 
-      console.log(email, password);
-
-      // API Call Here
-
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-    } catch (err) {
+      if (errorMessage) {
+        setError(errorMessage);
+        return;
+      }
+    } catch (error) {
       setError("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);

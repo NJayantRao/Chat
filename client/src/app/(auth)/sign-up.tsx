@@ -14,6 +14,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { Colors } from "../../../constants/colors";
 import { useRouter } from "expo-router";
+import { useAuthContext } from "@/context/auth-context";
 
 const SignInScreen = () => {
   const router = useRouter();
@@ -24,17 +25,24 @@ const SignInScreen = () => {
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
+  const { signUp } = useAuthContext();
   const handleSignUp = async () => {
     try {
       setIsLoading(true);
+      if (!name || !email || !password) {
+        setError("All fields are required!");
+        return;
+      }
 
-      console.log(name, email, password);
+      const errorMessage = await signUp(name, email, password);
+      if (errorMessage) {
+        setError(errorMessage);
+        return;
+      }
 
-      // API Call Here
-
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-    } catch (err) {
-      setError("Something went wrong. Please try again.");
+      router.push("/sign-in");
+    } catch (error: any) {
+      setError(error?.message ?? "Failed to Sign Up. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -127,6 +135,7 @@ const SignInScreen = () => {
                 isLoading && styles.signInButtonLoading,
               ]}
               onPress={handleSignUp}
+              disabled={isLoading}
             >
               {isLoading ? (
                 <View style={styles.loaderContainer}>
@@ -136,7 +145,7 @@ const SignInScreen = () => {
                   />
                 </View>
               ) : (
-                <Text style={styles.signInButtonText}>Sign In</Text>
+                <Text style={styles.signInButtonText}>Sign Up</Text>
               )}
             </Pressable>
 

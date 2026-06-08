@@ -1,7 +1,19 @@
+import { AuthProvider, useAuthContext } from "@/context/auth-context";
 import { Stack } from "expo-router";
 
 export default function RootLayout() {
-  const isLoggedIn = false;
+  return (
+    <AuthProvider>
+      <Layout />
+    </AuthProvider>
+  );
+}
+
+function Layout() {
+  const { user } = useAuthContext();
+  const isLoggedIn = Boolean(user);
+  console.log(isLoggedIn);
+
   return (
     <Stack
       screenOptions={{
